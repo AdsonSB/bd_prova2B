@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Retail Analytics | Painel Gerencial</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="brand">
+            <div class="mark"><svg viewBox="0 0 36 36" fill="none">
+                    <path d="M7 27V18h5v9m5 0V12h5v15m5 0V6h5v21" stroke="currentColor" stroke-width="3"
+                        stroke-linejoin="round" />
+                </svg></div>
+            <div><strong>Retail<span>Analytics</span></strong><small>INTELIGÊNCIA COMERCIAL</small></div>
+        </div>
+        <div class="header-right"><span class="tag">BANCO DE DADOS II</span><span>2026 / 02</span></div>
+    </header>
+    <main>
+        <section class="intro">
+            <div>
+                <div class="eyebrow">RELATÓRIO EXECUTIVO · REDE DE VAREJO</div>
+                <h1>Visão geral de desempenho<span>.</span></h1>
+                <p>Vendas, eficiência operacional e rentabilidade em uma visão integrada.</p>
+            </div>
+            <div class="filters"><label>Período<select id="period">
+                        <option value="all">Jan – Out 2026</option>
+                    </select></label><label>Unidade<select id="store">
+                        <option value="all">Todas as lojas</option>
+                    </select></label><button id="reset" title="Restaurar filtros">Limpar</button></div>
+        </section>
+        <div class="section-heading">
+            <h2>Indicadores-chave</h2><span id="scope"></span>
+        </div>
+        <section class="kpis" id="kpis"></section>
+        <section class="grid">
+            <article class="panel wide">
+                <div class="panel-head">
+                    <div>
+                        <div class="eyebrow">KPI 01 · KPI 03</div>
+                        <h2>Impacto dos descontos</h2>
+                        <p>Comparação da receita e do ticket médio nas mesmas vendas.</p>
+                    </div><span class="chip">Comparativo</span>
+                </div>
+                <div class="comparisons" id="comparisons"></div>
+                <div class="note" id="discountNote"></div>
+            </article>
+            <article class="panel">
+                <div class="panel-head">
+                    <div>
+                        <div class="eyebrow">KPI 02</div>
+                        <h2>Eficiência operacional</h2>
+                        <p>Distribuição das unidades registradas.</p>
+                    </div>
+                </div>
+                <div class="donut-layout">
+                    <div class="donut" id="statusDonut">
+                        <div><small>Total de unidades</small><strong id="units"></strong></div>
+                    </div>
+                    <div id="statusLegend" class="legend"></div>
+                </div>
+                <div class="note" id="statusNote"></div>
+            </article>
+            <article class="panel">
+                <div class="panel-head">
+                    <div>
+                        <div class="eyebrow">KPI 04</div>
+                        <h2>Composição da receita</h2>
+                        <p>Custos dos produtos e lucro bruto estimado.</p>
+                    </div>
+                </div>
+                <div class="donut-layout">
+                    <div class="donut" id="profitDonut">
+                        <div><small>Margem bruta</small><strong id="margin"></strong></div>
+                    </div>
+                    <div id="profitLegend" class="legend"></div>
+                </div>
+                <div class="note" id="profitNote"></div>
+            </article>
+            <article class="panel full">
+                <div class="panel-head">
+                    <div>
+                        <div class="eyebrow">KPI 05</div>
+                        <h2>Faturamento por loja</h2>
+                        <p>Ranking das unidades comerciais por receita após descontos.</p>
+                    </div><span class="chip" id="storeCount"></span>
+                </div>
+                <div class="rank-wrap">
+                    <div id="ranking" class="ranking"></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Pos.</th>
+                                    <th>Loja / cidade</th>
+                                    <th>Faturamento</th>
+                                    <th>Participação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="storeTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </article>
+        </section>
+        <section class="method">
+            <div>
+                <h2>Sobre a análise</h2>
+                <p>Fonte: retail_analytics.sql · Base fictícia · 360 registros · 6 lojas. Modelo dimensional com tabela
+                    fato vendas e dimensões lojas, produtos e clientes.</p>
+            </div>
+            <div>
+                <h3>Regras de cálculo</h3>
+                <p>Indicadores financeiros: somente vendas concluídas. KPI 02: todos os status. Cenários sem desconto
+                    mantêm as quantidades observadas; não representam previsão. Lucro bruto exclui despesas operacionais
+                    e tributos.</p>
+            </div>
+        </section>
+        <footer>RETAIL ANALYTICS <span>Data Analytics Challenge · Banco de Dados II</span></footer>
+    </main>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
